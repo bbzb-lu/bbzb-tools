@@ -1,17 +1,17 @@
 {
-  "geholt": "2026-11-24T17:14:16.426Z",
+  "geholt": "2026-11-30T16:28:08.204Z",
   "quelle": "https://sv-gastronomie.ch/menu/BBZB,%20Luzern/Mittagsmen%C3%BC",
   "wochen": [
     {
-      "montag": "2026-11-23",
+      "montag": "2026-11-30",
       "tage": [
         {
-          "datum": "2026-11-23",
+          "datum": "2026-11-30",
           "linien": [
             {
               "linie": "Kunterbunt",
-              "gericht": "Rindfleisch Lasagne",
-              "beilagen": "Rindshackfleisch, Tomatensauce, Käse, Rucola",
+              "gericht": "Seelachsfilet gebacken",
+              "beilagen": "Aioli, Salzkartoffel, Rahmspinat, Zitrone",
               "labels": [],
               "preise": {
                 "EXT": "14.50",
@@ -21,10 +21,10 @@
             },
             {
               "linie": "Querbeet",
-              "gericht": "Kichererbsen Dal",
-              "beilagen": "Karotten, Naan Brot, Koriander Dip",
+              "gericht": "Frühlingsrollen",
+              "beilagen": "Fried Rice, Sweet Chili Sauce",
               "labels": [
-                "Vegan",
+                "Vegetarisch",
                 "Laktosefrei"
               ],
               "preise": {
@@ -36,7 +36,7 @@
             {
               "linie": "Weekly Spezial",
               "gericht": "Schweins-Cordonbleu",
-              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken und Pommes Frites | Tagessalat oder Suppe",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken und Pommes Frites | inkl. Tagessalat oder Suppe",
               "labels": [],
               "preise": {
                 "EXT": "15.50",
@@ -46,8 +46,8 @@
             },
             {
               "linie": "Alternative",
-              "gericht": "Döner Teller",
-              "beilagen": "Hack-Dönerfleisch, Pommes Frites | Tagessalat",
+              "gericht": "BBZB Burger zum selber gestalten",
+              "beilagen": "Cheesburger im Brioch-bun mit Tomaten | Salat | Zwiebeln und Essiggurken",
               "labels": [
                 "Laktosefrei"
               ],
@@ -60,13 +60,15 @@
           ]
         },
         {
-          "datum": "2026-11-24",
+          "datum": "2026-12-01",
           "linien": [
             {
               "linie": "Kunterbunt",
-              "gericht": "Schweins- geschnetzeltes Zürcher Art",
-              "beilagen": "Butternudeln, Broccoli, Parmesan, Mandeln",
-              "labels": [],
+              "gericht": "Walliser Schweinssteak",
+              "beilagen": "Tomaten, Racelettekäse, Rösti Pick Kräuterquark, Romanesco",
+              "labels": [
+                "Glutenfrei"
+              ],
               "preise": {
                 "EXT": "14.50",
                 "MA": "14.50",
@@ -75,8 +77,8 @@
             },
             {
               "linie": "Querbeet",
-              "gericht": "Gemüse-Schnitzel",
-              "beilagen": "Kräuter-Chili-Dip, Cous-Cous, Zucchetti-Pfanne",
+              "gericht": "Tomatenrisotto",
+              "beilagen": "Mozzarella-Sticks, marinierter Spinatsalat",
               "labels": [
                 "Vegetarisch"
               ],
@@ -89,7 +91,7 @@
             {
               "linie": "Weekly Spezial",
               "gericht": "Schweins-Cordonbleu",
-              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites und Tagessalat oder Suppe",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites | inkl. Tagessalat oder Suppe",
               "labels": [],
               "preise": {
                 "EXT": "15.50",
@@ -99,8 +101,8 @@
             },
             {
               "linie": "Alternative",
-              "gericht": "Döner Teller",
-              "beilagen": "Hack-Dönerfleisch, Pommes Frites | Tagessalat",
+              "gericht": "BBZB Burger zum selber gestalten",
+              "beilagen": "Cheesburger im Brioch-bun mit Tomaten | Salat | Zwiebeln und Essiggurken",
               "labels": [
                 "Laktosefrei"
               ],
@@ -113,15 +115,13 @@
           ]
         },
         {
-          "datum": "2026-11-25",
+          "datum": "2026-12-02",
           "linien": [
             {
               "linie": "Kunterbunt",
-              "gericht": "Kalbshacksteak",
-              "beilagen": "Kräuterjus, Bratkartoffeln , Butterbohnen",
-              "labels": [
-                "Laktosefrei"
-              ],
+              "gericht": "Pasta Lumaconi",
+              "beilagen": "Mascarpone, Speck getrocknete Tomaten, Oliven Pesto",
+              "labels": [],
               "preise": {
                 "EXT": "14.50",
                 "MA": "14.50",
@@ -130,8 +130,8 @@
             },
             {
               "linie": "Querbeet",
-              "gericht": "Fregola Sarda",
-              "beilagen": "Erbsen, Fenchel, Cherrytomaten",
+              "gericht": "Plantbased Mexico Bowl",
+              "beilagen": "Quinoa, Linsen, rote Bohnen, Guacamole, Tomaten-Mais-Salsa, Koriander, Limette",
               "labels": [
                 "Vegan",
                 "Laktosefrei"
@@ -145,7 +145,7 @@
             {
               "linie": "Weekly Spezial",
               "gericht": "Schweins-Cordonbleu",
-              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites und Tagessalat oder Suppe",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites | inkl. Tagessalat oder Suppe",
               "labels": [],
               "preise": {
                 "EXT": "15.50",
@@ -155,8 +155,8 @@
             },
             {
               "linie": "Alternative",
-              "gericht": "Döner Teller",
-              "beilagen": "Hack-Dönerfleisch, Pommes Frites | Tagessalat",
+              "gericht": "BBZB Burger zum selber gestalten",
+              "beilagen": "Cheesburger im Brioch-bun mit Tomaten | Salat | Zwiebeln und Essiggurken",
               "labels": [
                 "Laktosefrei"
               ],
@@ -169,12 +169,12 @@
           ]
         },
         {
-          "datum": "2026-11-26",
+          "datum": "2026-12-03",
           "linien": [
             {
               "linie": "Kunterbunt",
-              "gericht": "Schweins-Stotzen Saltimbocca",
-              "beilagen": "Polenta, Madeirajus, Pfälzer, Karotten, Kohlrabi",
+              "gericht": "Pouletgeschnezeltes",
+              "beilagen": "Paprikarahmsauce, Champignon, Essiggurken, Peperoni, Quark Dip, Erbsen, Langkornreis",
               "labels": [],
               "preise": {
                 "EXT": "14.50",
@@ -184,11 +184,10 @@
             },
             {
               "linie": "Querbeet",
-              "gericht": "Maultaschen & Gemüsefeuer",
-              "beilagen": "Paprika, Sellerie, Karotten, Lauch, Röstzwiebeln, Kartoffeln, Schnittlauch",
+              "gericht": "Röstipastetli",
+              "beilagen": "Mischpilze, Rahm, Erbsen, Mohn",
               "labels": [
-                "Vegetarisch",
-                "Laktosefrei"
+                "Vegetarisch"
               ],
               "preise": {
                 "EXT": "14.50",
@@ -199,7 +198,7 @@
             {
               "linie": "Weekly Spezial",
               "gericht": "Schweins-Cordonbleu",
-              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken und Pommes Frites | Tagessalat oder Suppe",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken und Pommes Frites | inkl. Tagessalat oder Suppe",
               "labels": [],
               "preise": {
                 "EXT": "15.50",
@@ -209,8 +208,8 @@
             },
             {
               "linie": "Alternative",
-              "gericht": "Döner Teller",
-              "beilagen": "Hack-Dönerfleisch, Pommes Frites | Tagessalat",
+              "gericht": "BBZB Burger zum selber gestalten",
+              "beilagen": "Cheesburger im Brioch-bun mit Tomaten | Salat | Zwiebeln und Essiggurken",
               "labels": [
                 "Laktosefrei"
               ],
@@ -223,12 +222,12 @@
           ]
         },
         {
-          "datum": "2026-11-27",
+          "datum": "2026-12-04",
           "linien": [
             {
               "linie": "Kunterbunt",
-              "gericht": "Schweins-Stotzen Saltimbocca",
-              "beilagen": "Polenta, Madeirajus, Pfälzer, Karotten, Kohlrabi",
+              "gericht": "Pouletgeschnezeltes",
+              "beilagen": "Paprikarahmsauce, Champignon, Essiggurken, Peperoni, Quark Dip, Erbsen, Langkornreis",
               "labels": [],
               "preise": {
                 "EXT": "14.50",
@@ -238,11 +237,10 @@
             },
             {
               "linie": "Querbeet",
-              "gericht": "Maultaschen & Gemüsefeuer",
-              "beilagen": "Paprika, Sellerie, Karotten, Lauch, Röstzwiebeln, Kartoffeln, Schnittlauch",
+              "gericht": "Röstipastetli",
+              "beilagen": "Mischpilze, Rahm, Erbsen, Mohn",
               "labels": [
-                "Vegetarisch",
-                "Laktosefrei"
+                "Vegetarisch"
               ],
               "preise": {
                 "EXT": "14.50",
@@ -253,7 +251,7 @@
             {
               "linie": "Weekly Spezial",
               "gericht": "Schweins-Cordonbleu",
-              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites und Tagessalat oder Suppe",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites | inkl. Tagessalat oder Suppe",
               "labels": [],
               "preise": {
                 "EXT": "15.50",
@@ -263,8 +261,8 @@
             },
             {
               "linie": "Alternative",
-              "gericht": "Döner Teller",
-              "beilagen": "Hack-Dönerfleisch, Pommes Frites | Tagessalat",
+              "gericht": "BBZB Burger zum selber gestalten",
+              "beilagen": "Cheesburger im Brioch-bun mit Tomaten | Salat | Zwiebeln und Essiggurken",
               "labels": [
                 "Laktosefrei"
               ],
