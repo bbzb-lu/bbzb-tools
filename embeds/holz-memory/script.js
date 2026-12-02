@@ -75,6 +75,7 @@ function build() {
   movesEl.textContent = 0; pairsEl.textContent = 0;
   setInfo("");
   grid.innerHTML = "";
+  grid.classList.remove("fertig");
 
   const cards = [];
   PAIRS.forEach(p => {
@@ -102,6 +103,8 @@ function build() {
 }
 
 function flip(btn, c, p) {
+  // nach dem Sieg zeigt ein Klick auf eine Karte nochmals die Erklärung
+  if (btn.classList.contains("done") && found === PAIRS.length) return setInfo(`<b>${p.name.replace("&shy;", "")}</b>${p.text}`);
   if (lock || btn.classList.contains("open") || btn.classList.contains("done")) return;
   btn.classList.add("open");
   btn.setAttribute("aria-label", c.kind === "word" ? c.label : "Skizze einer Holzverbindung");
@@ -116,8 +119,14 @@ function flip(btn, c, p) {
     b.classList.replace("open", "done");
     open = [];
     found++; pairsEl.textContent = found;
+    // gleiche Nummer auf beiden Karten, damit man die Paare auch nach dem Sieg erkennt
+    for (const k of [a, b]) {
+      k.querySelector(".front").insertAdjacentHTML("beforeend", `<span class="nr" aria-hidden="true">${found}</span>`);
+      k.setAttribute("aria-label", `${k.getAttribute("aria-label")}, Paar ${found}`);
+    }
+    grid.classList.toggle("fertig", found === PAIRS.length);
     if (found === PAIRS.length) {
-      setInfo(`<b>Geschafft in ${moves} Zügen!</b>Alle sechs Holzverbindungen gefunden. Im Unterricht bauen die Lernenden solche Verbindungen auch selbst nach.`, true);
+      setInfo(`<b>Geschafft in ${moves} Zügen!</b>Alle sechs Holzverbindungen gefunden. Im Unterricht bauen die Lernenden solche Verbindungen auch selbst nach. Tipp auf eine Karte, um die Erklärung nochmals zu lesen.`, true);
     } else {
       setInfo(`<b>${p.name.replace("&shy;", "")}</b>${p.text}`);
     }

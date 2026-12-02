@@ -67,6 +67,12 @@ body {
 .front svg { width: 100%; height: 100%; }
 .card.done .front { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
 .card.done { cursor: default; }
+.grid.fertig .card.done { cursor: pointer; }
+.nr {
+  position: absolute; top: 5px; right: 5px; min-width: 1.6em; height: 1.6em; padding: 0 .3em; border-radius: .8em;
+  display: grid; place-items: center; background: var(--gold); color: var(--dark);
+  font-size: clamp(11px, calc(var(--card, 120px) * .09), 15px); font-weight: 700; line-height: 1;
+}
 .card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
 
 .info {

@@ -108,8 +108,20 @@ test('Holz-Memory: Paar finden zeigt die Erklärung, Mischen setzt zurück', asy
   await b!.click();
   await expect(page.locator('#pairs')).toHaveText('1');
   await expect(page.locator('#info')).toContainText('Zapfen');
+  await expect(page.locator('.card[data-id="zapfen"] .nr')).toHaveText(['1', '1']);
   await page.getByRole('button', { name: 'Neu mischen' }).click();
   await expect(page.locator('#pairs')).toHaveText('0');
   await expect(page.locator('.card.done')).toHaveCount(0);
+  expect(fehler).toEqual([]);
+});
+
+test('Holz-Memory nach dem Sieg: Paare nummeriert, Klick auf eine Karte zeigt die Erklärung', async ({ page }) => {
+  const fehler = await oeffne(page, 'holz-memory', [900, 520]);
+  const ids = [...new Set(await page.locator('.card').evaluateAll((k) => k.map((e) => (e as HTMLElement).dataset.id!)))];
+  for (const id of ids) for (const k of await page.locator(`.card[data-id="${id}"]`).all()) await k.click();
+  await expect(page.locator('#info')).toContainText('Geschafft');
+  await expect(page.locator('.nr')).toHaveCount(12);
+  await page.locator('.card[data-id="kerve"]').first().click();
+  await expect(page.locator('#info')).toContainText('Kerve');
   expect(fehler).toEqual([]);
 });
