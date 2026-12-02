@@ -12,4 +12,6 @@ main > h1 { margin: clamp(1rem, 4vw, 3rem) 0 1rem; font-size: clamp(2.25rem, 5vw
 .kopiert { font-size: 0.875rem; font-weight: 600; }
 /* Vorschau in Originalgrösse, wie im SharePoint-Webpart */
 .vorschau { display: block; max-width: 100%; border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--paper); }
+/* Breite Embeds: Vorschau unter dem Text über die ganze Breite */
+.embed.breit { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 52rem) { .embed { grid-template-columns: minmax(0, 1fr); } }

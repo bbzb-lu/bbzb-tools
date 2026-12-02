@@ -1,5 +1,5 @@
 /** Beschreibung eines Embeds aus embeds/<id>/embed.json. */
-export type Embed = { id: string; name: string; satz: string; datum: string; extern?: string };
+export type Embed = { id: string; name: string; satz: string; datum: string; extern?: string; breit?: boolean };
 
 const dateien = import.meta.glob<Omit<Embed, 'id'>>('../../../embeds/*/embed.json', { eager: true, import: 'default' });
 
@@ -14,9 +14,12 @@ export const nachName = (l: Embed[]): Embed[] => [...l].sort((a, b) => a.name.lo
 // Sudoku kopiert seinen Rennen-Code in die Zwischenablage, im iframe nur mit dieser Erlaubnis
 const ERLAUBNIS: Record<string, string> = { sudoku: 'clipboard-write' };
 
+/** Höhe breiter Embeds (`breit` in embed.json): volle Breite des Abschnitts, Inhalt passt sich der Breite an. */
+export const BREIT_HOEHE = 520;
+
 /** Einbettungscode für den SharePoint-Webpart «Einbetten» (Feld Code, nicht Adresse). `origin` = Adresse, unter der diese Seite läuft. */
 export const code = (e: Embed, origin: string): string =>
-  `<iframe src="${origin}/sharepoint/${e.id}/" width="480" height="350" style="border:0;overflow:hidden" title="${e.name}"${ERLAUBNIS[e.id] ? ` allow="${ERLAUBNIS[e.id]}"` : ''}></iframe>`;
+  `<iframe src="${origin}/sharepoint/${e.id}/" width="${e.breit ? '100%' : 480}" height="${e.breit ? BREIT_HOEHE : 350}" style="border:0;overflow:hidden" title="${e.name}"${ERLAUBNIS[e.id] ? ` allow="${ERLAUBNIS[e.id]}"` : ''}></iframe>`;
 
 /** «10.08.2026» */
 export const datum = (iso: string): string => iso.split('-').reverse().join('.');
