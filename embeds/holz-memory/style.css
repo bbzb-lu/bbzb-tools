@@ -68,6 +68,25 @@ body {
 .card.done .front { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
 .card.done { cursor: default; }
 .grid.fertig .card.done { cursor: pointer; }
+
+/* Treffer: Karte hüpft kurz, Konfetti wie beim Glücksrad */
+.card.treffer { animation: treffer 500ms cubic-bezier(.16, 1, .3, 1) 300ms both; }
+@keyframes treffer { 40% { transform: scale(1.08) rotate(-1.5deg); } to { transform: none; } }
+.konfetti { position: fixed; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.stueck {
+  position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border: 1px solid var(--dark);
+  animation: konfetti 1100ms cubic-bezier(.16, 1, .3, 1) 280ms both;
+}
+.stueck.f0 { background: var(--gold); }
+.stueck.f1 { background: var(--wood); }
+.stueck.f2 { background: var(--wood2); }
+.stueck.f3 { background: #fff; }
+@keyframes konfetti {
+  from { opacity: 1; transform: translate(0, 0) scale(.3); }
+  80% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--x), calc(var(--y) + 2rem)) rotate(var(--r)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .card.treffer { animation: none; } }
 .nr {
   position: absolute; top: 5px; right: 5px; min-width: 1.6em; height: 1.6em; padding: 0 .3em; border-radius: .8em;
   display: grid; place-items: center; background: var(--gold); color: var(--dark);

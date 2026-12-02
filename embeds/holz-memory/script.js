@@ -125,6 +125,8 @@ function flip(btn, c, p) {
       k.setAttribute("aria-label", `${k.getAttribute("aria-label")}, Paar ${found}`);
     }
     grid.classList.toggle("fertig", found === PAIRS.length);
+    for (const k of [a, b]) { k.classList.add("treffer"); konfetti(k, 14); }
+    if (found === PAIRS.length) setTimeout(() => grid.querySelectorAll(".card").forEach(k => konfetti(k, 10)), 500);
     if (found === PAIRS.length) {
       setInfo(`<b>Geschafft in ${moves} Zügen!</b>Alle sechs Holzverbindungen gefunden. Im Unterricht bauen die Lernenden solche Verbindungen auch selbst nach. Tipp auf eine Karte, um die Erklärung nochmals zu lesen.`, true);
     } else {
@@ -138,6 +140,27 @@ function flip(btn, c, p) {
       open = []; lock = false;
     }, 1000);
   }
+}
+
+/* Konfetti wie beim Glücksrad (Gewinnerkarte): Stücke fliegen aus der Kartenmitte, nur transform und opacity. */
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)");
+function konfetti(karte, n) {
+  if (ruhig.matches) return;
+  const r = karte.getBoundingClientRect(), weit = Math.max(r.width, 60);
+  const box = document.createElement("div");
+  box.className = "konfetti";
+  box.setAttribute("aria-hidden", "true");
+  box.style.left = r.left + r.width / 2 + "px";
+  box.style.top = r.top + r.height / 2 + "px";
+  for (let i = 0; i < n; i++) {
+    const w = (i / n) * 2 * Math.PI + (Math.random() - .5) * .6, d = weit * (.5 + Math.random() * .5);
+    const s = document.createElement("span");
+    s.className = "stueck f" + (i % 4);
+    s.style.cssText = `--x:${Math.round(Math.sin(w) * d)}px;--y:${Math.round(-Math.cos(w) * d * .8)}px;--r:${Math.round((Math.random() - .5) * 720)}deg`;
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 1600);
 }
 
 /* Wählt die Spaltenzahl, bei der die 4:3-Karten am grössten werden und trotzdem ganz ins Feld passen. */
