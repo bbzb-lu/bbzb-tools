@@ -1,8 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 // Port von verify.js aus der alten Embed-Vorlage: jedes Embed in beiden SharePoint-Grössen
-const ids = readdirSync('embeds', { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('_')).map((e) => e.name);
+const alle = readdirSync('embeds', { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('_')).map((e) => e.name);
+// breite Embeds (embed.json `breit`) haben eigenen Look und eigene Grössen, siehe unten
+const breit = (id: string) => JSON.parse(readFileSync(`embeds/${id}/embed.json`, 'utf8')).breit === true;
+const ids = alle.filter((id) => !breit(id));
 const GROESSEN = [[480, 350], [350, 250]] as const;
 const EXTERN = ['https://sudoku-api.vercel.app', 'https://stream.streambase.ch'];
 
@@ -79,5 +82,34 @@ test('Vier gewinnt gegen den Computer: ein Zug, der Computer antwortet', async (
 test('Radio ohne Stream: Seite bleibt ohne Fehler', async ({ page }) => {
   const fehler = await oeffne(page, 'radio-player', GROESSEN[0]);
   await expect(page.locator('body')).toBeVisible();
+  expect(fehler).toEqual([]);
+});
+
+// Volle Breite, Höhe fest (BREIT_HOEHE): von breit bis Handy ohne Scrollen, Karten ganz sichtbar in 4:3
+for (const id of alle.filter(breit))
+  for (const g of [[1400, 520], [900, 520], [600, 520], [350, 520]] as const)
+    test(`${id} ${g[0]} × ${g[1]}: kein Scrollen, Karten ganz sichtbar in 4:3, keine Fehler`, async ({ page }) => {
+      const fehler = await oeffne(page, id, g);
+      const r = await page.evaluate(() => ({
+        scrollt: document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth,
+        karten: [...document.querySelectorAll('.card')].map((k) => k.getBoundingClientRect()).map((b) => ({ drin: b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight, vier3: Math.abs(b.width / b.height - 4 / 3) < 0.02, breite: b.width })),
+      }));
+      expect(r.scrollt).toBe(false);
+      expect(r.karten).toHaveLength(12);
+      for (const k of r.karten) expect(k).toMatchObject({ drin: true, vier3: true });
+      expect(Math.min(...r.karten.map((k) => k.breite))).toBeGreaterThan(80);
+      expect(fehler).toEqual([]);
+    });
+
+test('Holz-Memory: Paar finden zeigt die Erklärung, Mischen setzt zurück', async ({ page }) => {
+  const fehler = await oeffne(page, 'holz-memory', [900, 520]);
+  const [a, b] = await page.locator('.card[data-id="zapfen"]').all();
+  await a!.click();
+  await b!.click();
+  await expect(page.locator('#pairs')).toHaveText('1');
+  await expect(page.locator('#info')).toContainText('Zapfen');
+  await page.getByRole('button', { name: 'Neu mischen' }).click();
+  await expect(page.locator('#pairs')).toHaveText('0');
+  await expect(page.locator('.card.done')).toHaveCount(0);
   expect(fehler).toEqual([]);
 });

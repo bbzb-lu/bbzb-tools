@@ -1,6 +1,6 @@
 import { Button, Header, Segmented } from '@bbzb/ui';
 import { useState } from 'react';
-import { code, datum, liste, nachName, type Embed } from './embeds';
+import { BREIT_HOEHE, code, datum, liste, nachName, type Embed } from './embeds';
 
 type Groesse = 'desktop' | 'mobil';
 const MASSE: Record<Groesse, [number, number]> = { desktop: [480, 350], mobil: [350, 250] };
@@ -8,13 +8,14 @@ const MASSE: Record<Groesse, [number, number]> = { desktop: [480, 350], mobil: [
 function Karte({ e, groesse }: { e: Embed; groesse: Groesse }) {
   const [kopiert, setKopiert] = useState(false);
   const [w, h] = MASSE[groesse];
+  // breite Embeds: in der Vorschau 100 % breit, bei «Mobil» 350 px
   const kopieren = async () => {
     await navigator.clipboard.writeText(code(e, location.origin));
     setKopiert(true);
     setTimeout(() => setKopiert(false), 2000);
   };
   return (
-    <li className="embed">
+    <li className={e.breit ? 'embed breit' : 'embed'}>
       <div className="embed-text">
         <h2>{e.name}</h2>
         <p className="muted">{e.satz}</p>
@@ -34,7 +35,7 @@ function Karte({ e, groesse }: { e: Embed; groesse: Groesse }) {
           </span>
         </div>
       </div>
-      <iframe className="vorschau" src={`${e.id}/`} width={w} height={h} title={`Vorschau ${e.name}`} loading="lazy" />
+      <iframe className="vorschau" src={`${e.id}/`} width={e.breit && groesse === 'desktop' ? '100%' : w} height={e.breit ? BREIT_HOEHE : h} title={`Vorschau ${e.name}`} loading="lazy" />
     </li>
   );
 }

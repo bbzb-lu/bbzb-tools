@@ -1,0 +1,83 @@
+/* Eigener Look für den Beitrag über die Zimmerleute, nicht der Pixel-Look der anderen Embeds */
+:root {
+  --dark: #2b2622;
+  --gold: #e8a33d;
+  --wood: #e9cfa3;
+  --wood2: #cf9f63;
+  --text: #f2ebe3;
+  --muted: #bdb3a8;
+  --word: #3d352e;
+  --bg: linear-gradient(180deg, #2b241d 0%, #29231e 15%, #26221f 35%, #26221f 65%, #24201b 75%, #221d12 88%, #211c10 100%);
+  --gap: clamp(6px, 1.2vw, 12px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  display: flex; flex-direction: column; gap: var(--gap);
+  padding: clamp(8px, 2vw, 20px);
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.leiste { display: flex; align-items: center; justify-content: flex-end; gap: 14px; font-size: 13px; color: var(--muted); }
+.leiste b { color: var(--gold); font-size: 16px; }
+.reset {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--muted); border-radius: 6px; background: none; color: var(--text); cursor: pointer;
+}
+.reset:hover { background: var(--text); color: var(--dark); }
+.reset svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Spalten und Kartenbreite setzt script.js, damit alle zwölf Karten in 4:3 ins Feld passen */
+.feld { flex: 1; min-height: 0; }
+.grid {
+  display: grid; gap: var(--gap); height: 100%;
+  grid-template-columns: repeat(var(--cols, 4), var(--card, 120px));
+  justify-content: center; align-content: center;
+}
+
+.card {
+  position: relative; width: var(--card, 120px); aspect-ratio: 4 / 3; perspective: 800px;
+  border: 0; padding: 0; background: none; cursor: pointer; font: inherit; color: inherit;
+}
+.inner { position: absolute; inset: 0; transition: transform .45s ease; transform-style: preserve-3d; }
+.card.open .inner, .card.done .inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; border-radius: 6px; backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.back {
+  background:
+    repeating-linear-gradient(100deg, rgba(0,0,0,.06) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(95deg, rgba(255,255,255,.08) 0 1px, transparent 1px 15px),
+    linear-gradient(135deg, #b9844a, #9a6a36);
+  border: 2px solid #7d5427;
+}
+.back span {
+  font-weight: 700; letter-spacing: .08em; font-size: clamp(10px, calc(var(--card, 120px) * .09), 14px); color: rgba(255,255,255,.85);
+  border: 1px solid rgba(255,255,255,.6); padding: 3px 8px; border-radius: 3px;
+}
+.front { transform: rotateY(180deg); background: #fff; border: 2px solid var(--dark); padding: 6%; text-align: center; color: var(--dark); }
+.front.word {
+  background: var(--word); border-color: var(--wood2); color: var(--text); font-weight: 600; line-height: 1.2;
+  font-size: clamp(11px, calc(var(--card, 120px) * .1), 20px); hyphens: manual;
+}
+/* meet: Skizze immer ganz sichtbar und unverzerrt */
+.front svg { width: 100%; height: 100%; }
+.card.done .front { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.card.done { cursor: default; }
+.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+.info {
+  min-height: 4.4em; padding: 8px 12px; border-left: 4px solid var(--gold); border-radius: 0 6px 6px 0;
+  background: rgba(255,255,255,.06); font-size: clamp(12px, 1.6vw, 14px); line-height: 1.4;
+}
+.info:empty { visibility: hidden; }
+.info b { display: block; margin-bottom: 2px; }
+.info.win b { color: var(--gold); }
+
+svg .a { fill: var(--wood); stroke: var(--dark); stroke-width: 2; stroke-linejoin: round; }
+svg .b { fill: var(--wood2); stroke: var(--dark); stroke-width: 2; stroke-linejoin: round; }
+svg .h { fill: none; stroke: var(--dark); stroke-width: 1.5; stroke-dasharray: 4 3; }
+svg .g { fill: none; stroke: rgba(43,38,34,.25); stroke-width: 1; }

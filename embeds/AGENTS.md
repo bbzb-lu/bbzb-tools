@@ -18,6 +18,9 @@ SharePoint-Webpart «Einbetten»: **480 × 350** (Desktop) und **350 × 250** (M
 - Titelbildschirm mit den Klassen `.ts-*` wie in `_vorlage`: Icon, Titel, ein Satz, ein oder zwei Knöpfe. Auswahl (Schwierigkeit, Figuren) erst auf Bildschirm 2.
 - Schriftgrössen mit `clamp()` über Container-Einheiten; prüfen, dass sie sich zwischen den zwei Grössen wirklich ändern.
 
+## Breite Embeds (`"breit": true` in `embed.json`)
+Für Beiträge mit eigenem Look, z. B. `holz-memory`. Einbettungscode `width="100%"`, Höhe `BREIT_HOEHE` in `apps/sharepoint/src/embeds.ts`. Pixel-Look und die zwei festen Grössen gelten nicht, dafür muss alles von 350 px bis ganz breit passen (eigene Tests in `embeds.spec.ts`).
+
 ## Netz und Daten
 - Keine fremden Requests. Ausnahmen nur mit Eintrag in `_headers` (eigener Pfad), `extern` in `embed.json`, Satz auf der Datenschutzseite: heute Sudoku (Rätsel-API) und Radio (Stream).
 - Speichert ein Embed etwas im Browser, beginnt der Schlüssel mit `sharepoint-<id>`.

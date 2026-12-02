@@ -8,8 +8,8 @@ describe('embeds', () => {
   it('jeder Verweis auf Bild, Schrift, CSS oder JS zeigt auf eine Datei', () => {
     expect(fehlendeVerweise('embeds')).toEqual([]);
   });
-  it('die sechs Embeds sind da, je mit index.html und gültigem embed.json', () => {
-    expect(embedOrdner('embeds').sort()).toEqual(['pomodoro-timer', 'radio-player', 'suchspiel-auswertung', 'sudoku', 'tictactoe', 'viergewinnt']);
+  it('alle Embeds sind da, je mit index.html und gültigem embed.json', () => {
+    expect(embedOrdner('embeds').sort()).toEqual(['holz-memory', 'pomodoro-timer', 'radio-player', 'suchspiel-auswertung', 'sudoku', 'tictactoe', 'viergewinnt']);
     for (const id of embedOrdner('embeds')) {
       expect(readdirSync(`embeds/${id}`)).toContain('index.html');
       const e = JSON.parse(readFileSync(`embeds/${id}/embed.json`, 'utf8'));

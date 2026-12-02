@@ -5,13 +5,13 @@ test.beforeEach(async ({ page }) => {
   for (const host of ['https://sudoku-api.vercel.app', 'https://stream.streambase.ch']) await page.route(`${host}/**`, (r) => r.abort());
 });
 
-test('Übersicht: Kopf, sechs Embeds mit Vorschau, nur erlaubte fremde Requests', async ({ page }) => {
+test('Übersicht: Kopf, alle Embeds mit Vorschau, nur erlaubte fremde Requests', async ({ page }) => {
   const foreign = foreignRequests(page);
   await page.goto('');
   await expect(page.getByRole('link', { name: 'BBZB Tools, SharePoint Embeds, zur Startseite' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SharePoint Embeds');
-  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
-  for (const f of await page.locator('iframe.vorschau').all()) {
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(7);
+  for (const f of await page.locator('li:not(.breit) > iframe.vorschau').all()) {
     await f.scrollIntoViewIfNeeded();
     await expect(f).toHaveAttribute('width', '480');
   }
@@ -29,7 +29,7 @@ test('Sortierung «Name» und Vorschau «Mobil»', async ({ page }) => {
   expect(n).toEqual([...n].sort((a, b) => a.localeCompare(b, 'de')));
   expect(n).not.toEqual(neu);
   await page.getByText('Mobil 350 × 250').click();
-  await expect(page.locator('iframe.vorschau').first()).toHaveAttribute('height', '250');
+  await expect(page.locator('li:not(.breit) > iframe.vorschau').first()).toHaveAttribute('height', '250');
 });
 
 test('Einbettungscode kopieren: iframe auf /sharepoint/<id>/ dieser Adresse, Rückmeldung «Kopiert»', async ({ page, context, baseURL }) => {

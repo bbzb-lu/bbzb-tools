@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holz-Memory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="leiste">
+    <span>Züge <b id="moves">0</b></span>
+    <span>Paare <b id="pairs">0</b>/6</span>
+    <!-- Icon «shuffle» von lucide.dev (ISC-Lizenz) -->
+    <button class="reset" id="reset" type="button" aria-label="Neu mischen" title="Neu mischen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+    </button>
+  </div>
+  <div class="feld" id="feld">
+    <div class="grid" id="grid" aria-label="Memory-Spielfeld"></div>
+  </div>
+  <div class="info" id="info" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
