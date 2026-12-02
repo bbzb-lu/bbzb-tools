@@ -6,16 +6,16 @@ const PAIRS = [
     text: "Ein Zapfen greift in ein Zapfenloch. Typisch, wenn eine Stütze auf einer Schwelle steht.",
     svg: `<rect class="a" x="10" y="56" width="100" height="24"/>
           <rect class="b" x="45" y="6" width="30" height="50"/>
-          <rect class="h" x="53" y="56" width="14" height="16"/>
+          <rect class="h" x="53" y="56" width="14" height="16" style="fill:rgba(207,159,99,.55)"/>
           <line class="g" x1="14" y1="64" x2="106" y2="64"/><line class="g" x1="14" y1="72" x2="106" y2="72"/>`
   },
   {
     id: "schwalbe",
     name: "Schwalben&shy;schwanz",
-    text: "Der Zapfen wird nach vorne breiter. So kann er nicht mehr herausgezogen werden.",
-    svg: `<rect class="a" x="88" y="6" width="26" height="78"/>
-          <path class="b" d="M6,32 H68 L102,25 V65 L68,58 H6 Z"/>
-          <line class="g" x1="10" y1="40" x2="66" y2="40"/><line class="g" x1="10" y1="50" x2="66" y2="50"/>`
+    text: "Der Zapfen wird nach vorne breiter und sitzt in einer passenden Aussparung. So kann er nicht mehr herausgezogen werden.",
+    svg: `<path class="a" d="M84,6 H118 V84 H84 V57 L112,64 V26 L84,33 Z"/>
+          <path class="b" d="M4,33 H52 L80,26 V64 L52,57 H4 Z"/>
+          <line class="g" x1="8" y1="41" x2="50" y2="41"/><line class="g" x1="8" y1="49" x2="50" y2="49"/>`
   },
   {
     id: "blatt",
@@ -29,17 +29,16 @@ const PAIRS = [
     id: "versatz",
     name: "Versatz",
     text: "Die Strebe drückt mit ihrer Stirnfläche in eine Kerbe im Balken und überträgt so die Druckkraft.",
-    svg: `<path class="a" d="M5,56 H54 L74,66 L78,56 H115 V82 H5 Z"/>
-          <path class="b" d="M8,16 L22,5 L78,56 L74,66 L54,56 Z"/>
-          <line class="g" x1="9" y1="70" x2="111" y2="70"/>`
+    svg: `<path class="a" d="M5,56 H40 L66,66 L74,56 H115 V84 H5 Z"/>
+          <path class="b" d="M-20,6 L40,56 L66,66 L74,56 L7,0 Z"/>
+          <line class="g" x1="9" y1="76" x2="111" y2="76"/>`
   },
   {
     id: "kerve",
     name: "Kerve",
-    text: "Der Sparren bekommt eine Kerbe und sitzt damit sauber auf der Pfette.",
-    svg: `<rect class="a" x="50" y="50" width="28" height="28"/>
-          <circle class="g" cx="64" cy="64" r="5"/><circle class="g" cx="64" cy="64" r="10"/>
-          <path class="b" d="M5,82 L50,60 V50 H70 L115,28 V10 L5,64 Z"/>`
+    text: "Der Sparren wird an der Unterseite ausgeklinkt. Mit dieser Kerbe sitzt er sauber auf der Pfette.",
+    svg: `<rect class="a" x="48" y="54" width="28" height="28"/>
+          <path class="b" d="M0,79 L48,55 V44 H70 L120,19 V-1 L0,59 Z"/>`
   },
   {
     id: "gehrung",
