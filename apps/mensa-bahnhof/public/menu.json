@@ -1,5 +1,5 @@
 {
-  "geholt": "2026-11-30T16:28:08.204Z",
+  "geholt": "2026-12-04T23:39:46.844Z",
   "quelle": "https://sv-gastronomie.ch/menu/BBZB,%20Luzern/Mittagsmen%C3%BC",
   "wochen": [
     {
@@ -266,6 +266,239 @@
               "labels": [
                 "Laktosefrei"
               ],
+              "preise": {
+                "EXT": "17.00",
+                "MA": "17.00",
+                "SCHU": "14.00"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "montag": "2026-12-07",
+      "tage": [
+        {
+          "datum": "2026-12-07",
+          "linien": [
+            {
+              "linie": "Kunterbunt",
+              "gericht": "Wiener Rahm Gulasch",
+              "beilagen": "Trutenschenkel Ragout, gestreckte Nudeln, Ofen Tomate",
+              "labels": [],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Querbeet",
+              "gericht": "Crispy Tofu",
+              "beilagen": "Sweet Chili Sauce, Basmatireis, orientalisches Gemüse",
+              "labels": [
+                "Vegetarisch",
+                "Glutenfrei",
+                "Laktosefrei"
+              ],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Weekly Spezial",
+              "gericht": "Schweins-Cordonbleu",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken und Pommes Frites | Tagessalat oder Suppe",
+              "labels": [],
+              "preise": {
+                "EXT": "15.50",
+                "MA": "15.50",
+                "SCHU": "12.50"
+              }
+            },
+            {
+              "linie": "Alternative",
+              "gericht": "Chicken Nuggets",
+              "beilagen": "Pommes Frites | Tagessalat",
+              "labels": [],
+              "preise": {
+                "EXT": "17.00",
+                "MA": "17.00",
+                "SCHU": "14.00"
+              }
+            }
+          ]
+        },
+        {
+          "datum": "2026-12-08",
+          "linien": [
+            {
+              "linie": "Kunterbunt",
+              "gericht": "Maria Himmelfahrt",
+              "beilagen": "Die Mensa bleibt geschlossen . Wir freuen uns Sie morgen wieder zu begrüssen .",
+              "labels": [],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            }
+          ]
+        },
+        {
+          "datum": "2026-12-09",
+          "linien": [
+            {
+              "linie": "Kunterbunt",
+              "gericht": "Würzige  Rindfleisch-Meatballs",
+              "beilagen": "Tomatensauce, Weissweinrisotto, Blattspinat",
+              "labels": [],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Querbeet",
+              "gericht": "Cappelletti mit Pilz Füllung",
+              "beilagen": "mit Käserahmsauce und gebackenem Kürbis",
+              "labels": [
+                "Vegetarisch"
+              ],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Weekly Spezial",
+              "gericht": "Schweins-Cordonbleu",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites | Tagessalat oder Suppe",
+              "labels": [],
+              "preise": {
+                "EXT": "15.50",
+                "MA": "15.50",
+                "SCHU": "12.50"
+              }
+            },
+            {
+              "linie": "Alternative",
+              "gericht": "Chicken Nuggets",
+              "beilagen": "Pommes Frites | Tagessalat",
+              "labels": [],
+              "preise": {
+                "EXT": "17.00",
+                "MA": "17.00",
+                "SCHU": "14.00"
+              }
+            }
+          ]
+        },
+        {
+          "datum": "2026-12-10",
+          "linien": [
+            {
+              "linie": "Kunterbunt",
+              "gericht": "Ghackets mit Hörnli",
+              "beilagen": "Rindshackfleisch, Apfelmus, Reibkäse, Röstzwiebeln",
+              "labels": [
+                "Laktosefrei"
+              ],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Querbeet",
+              "gericht": "Loaded Fries",
+              "beilagen": "Chili sin Carne, Rösti Fries, gepickeltem Gemüse, Sriracha Mayonnaise",
+              "labels": [
+                "Vegan",
+                "Laktosefrei"
+              ],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Weekly Spezial",
+              "gericht": "Schweins-Cordonbleu",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken und Pommes Frites | Tagessalat oder Suppe",
+              "labels": [],
+              "preise": {
+                "EXT": "15.50",
+                "MA": "15.50",
+                "SCHU": "12.50"
+              }
+            },
+            {
+              "linie": "Alternative",
+              "gericht": "Chicken Nuggets",
+              "beilagen": "Pommes Frites | Tagessalat",
+              "labels": [],
+              "preise": {
+                "EXT": "17.00",
+                "MA": "17.00",
+                "SCHU": "14.00"
+              }
+            }
+          ]
+        },
+        {
+          "datum": "2026-12-11",
+          "linien": [
+            {
+              "linie": "Kunterbunt",
+              "gericht": "Ghackets mit Hörnli",
+              "beilagen": "Rindshackfleisch, Apfelmus, Reibkäse, Röstzwiebeln",
+              "labels": [
+                "Laktosefrei"
+              ],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Querbeet",
+              "gericht": "Loaded Fries",
+              "beilagen": "Chili sin Carne, Rösti Fries, gepickeltem Gemüse, Sriracha Mayonnaise",
+              "labels": [
+                "Vegan",
+                "Laktosefrei"
+              ],
+              "preise": {
+                "EXT": "14.50",
+                "MA": "14.50",
+                "SCHU": "11.50"
+              }
+            },
+            {
+              "linie": "Weekly Spezial",
+              "gericht": "Schweins-Cordonbleu",
+              "beilagen": "Schweins Nierstück gefüllt mit Käse und Schinken , Pommes Frites | Tagessalat oder Suppe",
+              "labels": [],
+              "preise": {
+                "EXT": "15.50",
+                "MA": "15.50",
+                "SCHU": "12.50"
+              }
+            },
+            {
+              "linie": "Alternative",
+              "gericht": "Chicken Nuggets",
+              "beilagen": "Pommes Frites | Tagessalat",
+              "labels": [],
               "preise": {
                 "EXT": "17.00",
                 "MA": "17.00",
