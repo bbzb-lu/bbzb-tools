@@ -104,5 +104,7 @@ body {
 
 svg .a { fill: var(--wood); stroke: var(--dark); stroke-width: 2; stroke-linejoin: round; }
 svg .b { fill: var(--wood2); stroke: var(--dark); stroke-width: 2; stroke-linejoin: round; }
+/* Tasche, die nicht durchgeht: dunkler ausgemalt */
+svg .t { fill: rgba(43,38,34,.45); stroke: var(--dark); stroke-width: 2; stroke-linejoin: round; }
 svg .h { fill: none; stroke: var(--dark); stroke-width: 1.5; stroke-dasharray: 4 3; }
 svg .g { fill: none; stroke: rgba(43,38,34,.25); stroke-width: 1; }

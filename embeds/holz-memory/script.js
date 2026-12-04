@@ -3,19 +3,20 @@ const PAIRS = [
   {
     id: "zapfen",
     name: "Zapfen",
-    text: "Ein Zapfen greift in ein Zapfenloch. Typisch, wenn eine Stütze auf einer Schwelle steht.",
+    text: "Ein Zapfen greift in ein Zapfenloch. Typisch, wenn ein Pfosten auf einer Schwelle steht.",
     svg: `<rect class="a" x="10" y="56" width="100" height="24"/>
           <rect class="b" x="45" y="6" width="30" height="50"/>
-          <rect class="h" x="53" y="56" width="14" height="16" style="fill:rgba(207,159,99,.55)"/>
+          <rect class="h" x="45" y="56" width="30" height="16" style="fill:rgba(207,159,99,.55)"/>
           <line class="g" x1="14" y1="64" x2="106" y2="64"/><line class="g" x1="14" y1="72" x2="106" y2="72"/>`
   },
   {
     id: "schwalbe",
     name: "Schwalben&shy;schwanz",
-    text: "Der Zapfen wird nach vorne breiter und sitzt in einer passenden Aussparung. So kann er nicht mehr herausgezogen werden.",
-    svg: `<path class="a" d="M84,6 H118 V84 H84 V57 L112,64 V26 L84,33 Z"/>
-          <path class="b" d="M4,33 H52 L80,26 V64 L52,57 H4 Z"/>
-          <line class="g" x1="8" y1="41" x2="50" y2="41"/><line class="g" x1="8" y1="49" x2="50" y2="49"/>`
+    text: "Der Balken wird schräg ausgeklinkt und sitzt in einer passenden Aussparung, meist etwa zwei Drittel der Balkenhöhe tief. So kann er nicht mehr herausgezogen werden.",
+    svg: `<rect class="a" x="84" y="6" width="34" height="78"/>
+          <path class="t" d="M84,37 L112,30 V60 L84,53 Z"/>
+          <path class="b" d="M4,30 H52 V37 L80,30 V60 L52,53 V60 H4 Z"/>
+          <line class="g" x1="8" y1="40" x2="48" y2="40"/><line class="g" x1="8" y1="50" x2="48" y2="50"/>`
   },
   {
     id: "blatt",
