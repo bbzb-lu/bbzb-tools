@@ -142,6 +142,9 @@ export const tagBox = {
  * Token, abgedunkelt wird mit Blauschwarz), mittel dazwischen
  * (nicht aus der PSD, gesetzt). Reichweite in %, Standard wie die PSD-Stopps (0.56).
  */
+/** KI-Deklaration: Höhe beim Einfügen in px, gleich hoch wie die Tags; die Breite folgt dem Bild. */
+export const kiLabel = { height: 62 } as const;
+
 export const scrim = {
   alpha: { leicht: 0.45 * 0.25, mittel: 0.35, stark: 0.7 },
   reach: { min: 30, max: 100, default: 56 },

@@ -91,12 +91,13 @@ function AssetGrid({ category }: { category: 'scribble' | 'icon' }) {
   );
 }
 
+/** Varianten aller Typen, die welche anbieten: die Tags, danach die KI-Deklaration. */
 function TagList() {
-  const variants = elementTypes.has('tag') ? (elementTypes.get('tag').variants ?? []) : [];
+  const variants = elementTypes.all().flatMap((t) => (t.insertVariant ? (t.variants ?? []).map((v) => ({ ...v, type: t.id })) : []));
   return (
     <ul className="library-list">
       {variants.map((v) => (
-        <Item key={v.id} item={{ kind: 'variant', type: 'tag', variant: v.id }} label={v.label} className="library-row">
+        <Item key={`${v.type}-${v.id}`} item={{ kind: 'variant', type: v.type, variant: v.id }} label={v.label} className="library-row">
           <span className="library-chip" style={chipStyle(v.id)}>
             {v.id === 'ort' && <IconMapPin aria-hidden="true" />}
             {v.label}

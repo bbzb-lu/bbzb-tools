@@ -60,7 +60,7 @@ test('Fachbereich-Tag und freier Tag aus der Bibliothek: Fachbereich setzt Text 
   await newProject(page, 'Post 4:5');
   await page.getByRole('tab', { name: 'Tags' }).click();
   const names = await page.locator('.library-row').allTextContents();
-  expect(names.map((n) => n.trim())).toEqual(['Standort', 'Fachbereich', 'Frei', 'Ort', 'CTA']);
+  expect(names.map((n) => n.trim())).toEqual(['Standort', 'Fachbereich', 'Frei', 'Ort', 'CTA', 'KI-Deklaration']);
   await page.screenshot({ path: `${shot}/task-4-bibliothek.png` });
 
   await page.getByRole('button', { name: 'Fachbereich', exact: true }).click();
