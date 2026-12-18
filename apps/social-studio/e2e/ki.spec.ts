@@ -8,7 +8,7 @@ const ki = async (page: Page) => (await elements(page))[0]!;
 test('KI-Deklaration aus den Tags: Label einfügen, Art, Fläche und Transparenz wechseln, Seitenverhältnis bleibt, Export läuft', async ({ page }) => {
   await newProject(page, 'Post 4:5');
   await library(page).getByRole('tab', { name: 'Tags' }).click();
-  await library(page).getByRole('button', { name: 'KI-Deklaration' }).click();
+  await library(page).getByRole('button', { name: 'KI', exact: true }).click();
   await expect.poll(() => elements(page)).toHaveLength(1);
   const el = await ki(page);
   expect(el).toMatchObject({ type: 'ki', height: kiLabel.height, props: { kind: 'generiert', tone: 'dunkel', transparent: false } });

@@ -49,6 +49,6 @@ export const kiType: ElementType<KiProps> = {
   // Nur Ecken: das Label verzerrt nie, auch nicht mit Shift.
   anchors: ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
   afterTransform: (el, box) => ({ ...box, height: (box.width * el.height) / el.width }),
-  variants: [{ id: 'ki', label: 'KI-Deklaration' }],
+  variants: [{ id: 'ki', label: 'KI' }],
   insertVariant: (_variant, ctx, at) => insertKi(ctx, at),
 };
