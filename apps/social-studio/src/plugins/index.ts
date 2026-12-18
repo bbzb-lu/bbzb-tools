@@ -5,6 +5,7 @@ import { aiBar, videoBar } from './elements/photo/photoBars';
 import { textType } from './elements/text';
 import { brandType } from './elements/brand';
 import { tagType } from './elements/tag';
+import { kiType } from './elements/ki';
 import { registerBrandPack } from './brandPack';
 import { grainEffect } from './effects/grain';
 import { adjustEffect, lookEffect } from './effects/look';
@@ -29,6 +30,7 @@ export function registerPlugins(): void {
   elementTypes.register(textType);
   elementTypes.register(brandType);
   elementTypes.register(tagType);
+  elementTypes.register(kiType);
   exporters.register(jpegExporter);
   exporters.register(pngExporter);
   videoExporters.register(mp4Exporter);

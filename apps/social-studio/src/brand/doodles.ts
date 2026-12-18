@@ -38,8 +38,9 @@ export function doodleAsset(name: string, pack: DoodlePack): BrandAsset | undefi
   const d = NAME.test(name) && Object.hasOwn(pack, name) ? pack[name] : undefined;
   // Pfade stammen aus einer Datei, nicht aus Nutzereingaben, gehen aber ungeprüft in ein SVG: nur Pfadzeichen.
   if (!d || !(d.w > 0 && d.h > 0) || !d.p.every((p) => PATH.test(p))) return undefined;
+  // Ohne width/height nimmt Chromium 300 × 150 als Bildgrösse an und verzerrt das Doodle.
   const paths = d.p.map((p) => `<path d="${p}"/>`).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.w} ${d.h}" fill="black">${paths}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${d.w}" height="${d.h}" viewBox="0 0 ${d.w} ${d.h}" fill="black">${paths}</svg>`;
   return {
     id: PREFIX + name,
     file: `doodles/${name}`, // virtuell, das Schema verlangt einen Wert
