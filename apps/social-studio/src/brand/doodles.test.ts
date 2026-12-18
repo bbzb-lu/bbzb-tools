@@ -19,7 +19,7 @@ describe('doodleAsset', () => {
     expect(a).toMatchObject({ id: 'doodle-food-apple', name: 'food-apple', category: 'icon', defaultColor: 'akzent', file: 'doodles/food-apple' });
     expect(a.url.startsWith('data:image/svg+xml,')).toBe(true);
     const svg = decodeURIComponent(a.url.slice('data:image/svg+xml,'.length));
-    expect(svg).toContain('viewBox="0 0 150 120"');
+    expect(svg).toContain('width="150" height="120" viewBox="0 0 150 120"'); // ohne Masse verzerrt Chromium auf 300 × 150
     expect(svg).toContain('fill="black"');
     expect(svg).toContain('d="M5 7C1 2 3 4 5 6Z"');
     expect(svg).toContain('d="M9 13h1"');

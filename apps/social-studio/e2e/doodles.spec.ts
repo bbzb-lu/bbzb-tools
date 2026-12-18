@@ -141,3 +141,15 @@ test('Ein eingefügtes Doodle taucht nicht im Tab «Icons» auf (nur die 5 Marke
   await library(page).getByRole('tab', { name: 'Icons' }).click();
   await expect(library(page).locator('.library-icon .library-tile')).toHaveCount(5);
 });
+
+test('Doodles: Tab verlängert die Seite nicht, eingefügtes Doodle behält das Seitenverhältnis der viewBox', async ({ page }) => {
+  await openDoodles(page);
+  await expect(tiles(page)).toHaveCount(120);
+  // Der versteckte Text im Credit-Link (sr-only, absolut) hing an der Seite statt am Scrollbereich.
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
+  await search(page).fill('arrow circle down');
+  await library(page).getByRole('button', { name: 'arrows-arrow-circle-down', exact: true }).click();
+  await expect.poll(() => elements(page)).toHaveLength(1);
+  const [el] = await elements(page);
+  expect(el!.width / el!.height).toBeCloseTo(155 / 150, 1); // ohne width/height im SVG waren es 2:1
+});
